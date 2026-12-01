@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='color-scheme' content='light'>
+  <title>直列・並列の抵抗比較</title>
+  <link rel='stylesheet' href='./style.css'>
+  <script type='module' src='./main.mjs'></script>
+</head>
+<body>
+  <main>
+    <header class='intro'>
+      <h1>直列・並列の抵抗比較</h1>
+      <p>同じ電源と抵抗を使って、つなぎ方だけを変えます。電流が通る道を図でたどり、各抵抗の電圧と電流を比べてみましょう。</p>
+    </header>
+    <noscript>計算と回路図の表示には JavaScript を有効にしてください。</noscript>
+    <section class='settings' aria-labelledby='settings-title'>
+      <div class='section-head'><h2 id='settings-title'>共通の条件</h2><button type='button' id='reset'>初期値に戻す</button></div>
+      <div class='fields'>
+        <div><label for='voltage'>電源電圧</label><div class='input-pair source-input'><input id='voltage' type='text' inputmode='decimal' value='6' autocomplete='off' spellcheck='false' aria-describedby='voltage-unit'><span id='voltage-unit'>V</span></div></div>
+        <div class='resistor-controls'><div id='resistor-rows'></div><div class='actions'><button type='button' id='add-row'>抵抗を追加</button><button type='button' id='remove-row'>末尾を削除</button></div></div>
+      </div>
+      <p id='status' role='status' aria-live='polite' aria-atomic='true'></p>
+    </section>
+    <section aria-labelledby='compare-title'>
+      <h2 id='compare-title'>つなぎ方を比べる</h2>
+      <figure id='current-plot' class='plot' tabindex='0' aria-labelledby='plot-title' aria-describedby='scale'>
+        <figcaption id='plot-title'>電源から流れる全電流</figcaption>
+        <div class='plot-row'><span>直列</span><span class='track' aria-hidden='true'><span id='series-bar' class='bar series'></span></span><span class='plot-value' id='series-plot-value'>—</span></div>
+        <div class='plot-row'><span>並列</span><span class='track' aria-hidden='true'><span id='parallel-bar' class='bar parallel'></span></span><span class='plot-value' id='parallel-plot-value'>—</span></div>
+        <p id='scale' class='note'></p>
+      </figure>
+      <div id='circuits'></div>
+    </section>
+    <footer>電源の極性は図の向きに固定しています。導線の抵抗と電源の内部抵抗を無視した理想直流モデルです。実際の商用電源や安全設計には使用できません。</footer>
+  </main>
+</body>
+</html>
